@@ -281,8 +281,7 @@ FinRAG/
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd FinRAG
+   git clone https://github.com/pmr123/FraudLens.git
    ```
 
 2. **Create and activate virtual environment**
