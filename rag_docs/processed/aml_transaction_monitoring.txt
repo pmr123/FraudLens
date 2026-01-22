@@ -1,0 +1,96 @@
+ANTI-MONEY LAUNDERING (AML) TRANSACTION MONITORING GUIDELINES
+
+1. Overview
+Financial institutions must implement robust transaction monitoring systems to detect and report suspicious activities that may indicate money laundering, terrorist financing, or other financial crimes. This guide outlines best practices for transaction monitoring in credit card and payment systems.
+
+2. Risk-Based Approach
+Transaction monitoring should be risk-based, focusing resources on higher-risk transactions and customers. Risk factors include:
+- High-value transactions exceeding established thresholds
+- Unusual transaction patterns inconsistent with customer behavior
+- Transactions involving high-risk jurisdictions
+- Rapid succession of transactions
+- Transactions at unusual times or locations
+
+3. Transaction Monitoring Thresholds
+3.1 High-Value Transaction Monitoring
+Transactions exceeding certain thresholds require enhanced scrutiny:
+- Single transactions above $10,000 (or local equivalent)
+- Aggregated transactions exceeding $10,000 within 24 hours
+- Transactions significantly above customer's historical average
+
+3.2 Velocity Monitoring
+Rapid transaction patterns may indicate fraud or money laundering:
+- Multiple transactions within short timeframes (e.g., 5+ transactions per hour)
+- Transactions occurring outside normal business hours
+- Geographic inconsistencies (transactions in multiple countries within hours)
+
+3.3 Pattern-Based Monitoring
+Unusual patterns that warrant investigation:
+- Round-number transactions (e.g., $1,000, $5,000)
+- Transactions just below reporting thresholds (structuring)
+- Sudden changes in spending behavior
+- Transactions with merchants in high-risk categories
+
+4. Suspicious Activity Indicators
+4.1 Red Flags
+The following patterns may indicate suspicious activity:
+- Transactions inconsistent with customer profile
+- Attempts to avoid reporting requirements
+- Transactions with no apparent business or lawful purpose
+- Use of multiple cards or accounts to conduct transactions
+- Transactions involving shell companies or high-risk entities
+
+4.2 Time-Based Anomalies
+- Transactions at unusual hours (e.g., 2-5 AM)
+- Transactions on holidays or non-business days
+- Rapid time-sequence transactions suggesting automated systems
+
+5. Investigation and Review Process
+5.1 Automated Alerts
+Transaction monitoring systems should generate alerts for:
+- Threshold violations
+- Pattern anomalies
+- Rule-based triggers
+- Machine learning model predictions above risk thresholds
+
+5.2 Human Review
+All high-risk alerts require human review by trained analysts who:
+- Examine transaction context and customer history
+- Verify transaction legitimacy
+- Determine if Suspicious Activity Report (SAR) filing is required
+- Document investigation findings
+
+6. Documentation Requirements
+Financial institutions must maintain:
+- Transaction records for minimum retention periods (typically 5-7 years)
+- Investigation notes and decision rationale
+- SAR filing documentation
+- Model performance metrics and tuning records
+
+7. Model Governance
+For machine learning-based monitoring systems:
+- Regular model validation and performance monitoring
+- Documentation of model logic and feature importance
+- Explainability requirements for regulatory review
+- Retraining schedules and version control
+
+8. Regulatory Reporting
+When suspicious activity is confirmed:
+- File Suspicious Activity Reports (SARs) within required timeframes
+- Maintain confidentiality of SAR filings
+- Cooperate with law enforcement investigations
+- Update customer risk ratings based on findings
+
+9. Best Practices
+- Implement multi-layered monitoring (rules + ML models)
+- Regular review and updating of monitoring rules
+- Training programs for fraud analysts
+- Collaboration between compliance, risk, and technology teams
+- Continuous improvement based on feedback and outcomes
+
+10. Integration with Fraud Detection
+Transaction monitoring and fraud detection systems should:
+- Share information and alerts
+- Coordinate investigation workflows
+- Maintain consistent risk scoring approaches
+- Provide unified view of customer risk profile

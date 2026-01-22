@@ -1,0 +1,190 @@
+1. Investigation Workflow
+When a transaction is flagged for review, follow a systematic investigation process to determine whether it is fraudulent or legitimate.
+
+1.1 Initial Assessment
+Upon receiving a flagged transaction:
+- Review fraud probability and risk score
+- Check top contributing features (SHAP values)
+- Assess transaction amount and context
+- Determine investigation priority (High/Medium/Low)
+
+1.2 Information Gathering
+Collect relevant information:
+- Transaction details (amount, time, merchant, location)
+- Customer account history and patterns
+- Similar historical fraud cases
+- Relevant policies and guidelines
+- Model explanations and feature contributions
+
+2. Transaction Analysis
+2.1 Transaction Details Review
+Examine the transaction itself:
+- Amount: Is it consistent with customer's normal spending?
+- Time: Is it during normal hours for the customer?
+- Merchant: Is it a known, reputable merchant?
+- Location: Is it consistent with customer's usual location?
+- Payment method: Is it the customer's usual payment method?
+
+2.2 Feature Pattern Analysis
+Review model-identified patterns:
+- Which features contributed most to the risk score?
+- Are feature values consistent with fraud patterns?
+- Do feature interactions suggest fraud?
+- Are there anomalies in V-features (V1-V28)?
+
+3. Customer Context Analysis
+3.1 Customer History Review
+Examine customer's transaction history:
+- Average transaction amount and frequency
+- Preferred merchant categories
+- Typical transaction times
+- Geographic spending patterns
+- Account age and tenure
+- Previous fraud cases or disputes
+
+3.2 Behavioral Comparison
+Compare current transaction to customer's normal behavior:
+- Is this transaction consistent with history?
+- Are there significant deviations?
+- Could this be a legitimate change in behavior?
+- Are there life events that might explain changes?
+
+4. Pattern Matching
+4.1 Similar Case Review
+Review similar historical cases:
+- Transactions with similar feature patterns
+- Cases with similar fraud probabilities
+- Similar risk indicators
+- How were similar cases resolved?
+- What factors led to fraud confirmation or rejection?
+
+4.2 Fraud Pattern Recognition
+Check against known fraud patterns:
+- Card testing patterns (small, rapid transactions)
+- Account takeover indicators (behavioral changes)
+- High-value fraud patterns
+- Geographic anomalies
+- Time-based anomalies
+
+5. External Verification
+5.1 Customer Contact
+When appropriate, contact the customer:
+- Verify transaction legitimacy
+- Confirm customer initiated the transaction
+- Check for account compromise
+- Understand any behavioral changes
+
+5.2 Merchant Verification
+Contact merchant if needed:
+- Verify transaction details
+- Check for merchant-side fraud indicators
+- Confirm transaction processing
+- Review merchant fraud history
+
+6. Decision Making
+6.1 Decision Criteria
+Consider multiple factors:
+- Model prediction and confidence
+- Feature pattern analysis
+- Customer history and context
+- Similar case outcomes
+- Policy and regulatory requirements
+- Business impact and customer experience
+
+6.2 Decision Options
+- Approve: Transaction appears legitimate
+- Decline: Strong fraud indicators, high confidence
+- Hold for Further Review: Need more information
+- Request Additional Verification: Customer contact needed
+
+7. Documentation Requirements
+7.1 Investigation Notes
+Document the investigation:
+- Transaction details and risk score
+- Key findings and analysis
+- Feature contributions reviewed
+- Similar cases consulted
+- Customer history reviewed
+- Decision rationale
+
+7.2 Decision Documentation
+Record the decision:
+- Final decision (Approve/Decline/Hold)
+- Confidence level in decision
+- Key factors influencing decision
+- Follow-up actions required
+- Learning points for model improvement
+
+8. Escalation Procedures
+8.1 When to Escalate
+Escalate cases when:
+- Very high-value transactions (>$10,000)
+- Complex fraud patterns requiring expertise
+- Regulatory reporting may be required
+- Customer disputes or complaints
+- Uncertain decision despite investigation
+
+8.2 Escalation Process
+- Document investigation findings
+- Provide risk assessment and recommendation
+- Include relevant context and evidence
+- Escalate to senior analyst or manager
+- Follow up on escalated cases
+
+9. Quality Assurance
+9.1 Review Quality Checks
+Ensure investigations include:
+- Comprehensive transaction analysis
+- Customer context review
+- Pattern matching with similar cases
+- Clear decision rationale
+- Proper documentation
+
+9.2 Feedback and Learning
+- Review false positives to improve detection
+- Analyze false negatives to identify gaps
+- Share learnings with team
+- Update investigation procedures
+- Provide feedback to model developers
+
+10. Regulatory Compliance
+10.1 Suspicious Activity Reporting
+If fraud is confirmed:
+- Determine if SAR filing is required
+- Document suspicious activity indicators
+- File SAR within required timeframes
+- Maintain confidentiality of SAR filings
+
+10.2 Record Retention
+Maintain investigation records:
+- Transaction details and analysis
+- Investigation notes and findings
+- Decision documentation
+- Regulatory filings (if applicable)
+- Minimum retention: 5-7 years
+
+11. Continuous Improvement
+11.1 Process Refinement
+Regularly review and improve:
+- Investigation procedures
+- Decision criteria
+- Documentation requirements
+- Escalation processes
+- Quality standards
+
+11.2 Training and Development
+- Regular training on fraud patterns
+- Updates on new fraud schemes
+- Model interpretation training
+- Case study reviews
+- Best practice sharing
+
+12. Best Practices Summary
+- Follow systematic investigation process
+- Consider all available information
+- Document thoroughly
+- Learn from each case
+- Collaborate with team
+- Stay updated on fraud trends
+- Balance fraud prevention with customer experience
+- Comply with regulatory requirements

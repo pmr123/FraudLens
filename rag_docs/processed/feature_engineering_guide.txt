@@ -1,0 +1,191 @@
+1. Feature Categories
+Fraud detection models rely on carefully engineered features that capture transaction characteristics, behavioral patterns, and anomalies.
+
+1.1 Transactional Features
+Direct transaction attributes:
+- Amount: Transaction value in currency units
+- Time: Transaction timestamp (seconds elapsed from first transaction)
+- Merchant Category: Type of merchant (encoded or anonymized)
+- Location: Geographic location (if available)
+
+1.2 Anonymized Features (V1-V28)
+Principal Component Analysis (PCA) transformed features:
+- Preserve transaction patterns while anonymizing sensitive data
+- V1-V28 represent different aspects of transaction characteristics
+- Not directly interpretable but capture important fraud patterns
+- Common high-importance features: V4, V11, V14, V17
+
+1.3 Derived Features
+Features computed from transactional data:
+- Velocity features: Transactions per hour/day
+- Amount deviations: Difference from customer average
+- Time patterns: Hour of day, day of week
+- Frequency features: Transaction frequency trends
+
+2. Feature Importance in Fraud Detection
+2.1 High-Importance Features
+Features that frequently contribute to fraud detection:
+- V4: Often shows high positive values for fraud
+- V11: Negative values often indicate fraud
+- V14: High values associated with fraud
+- V17: Important for pattern recognition
+- Amount: Directly interpretable risk factor
+- Time: Unusual hours indicate risk
+
+2.2 Feature Interactions
+Important feature combinations:
+- High V4 with negative V11: Common fraud pattern
+- High amount with unusual time: Risk indicator
+- Multiple V-features with extreme values: Higher risk
+- Amount and velocity together: Pattern analysis
+
+3. Feature Normalization and Scaling
+3.1 Why Normalize?
+- Features have different scales (amount vs. time vs. V-features)
+- Ensures all features contribute equally to model
+- Improves model training stability
+- Better convergence in optimization
+
+3.2 Normalization Techniques
+- Standardization: (x - mean) / std
+- Min-Max scaling: (x - min) / (max - min)
+- Robust scaling: Using median and IQR
+- Log transformation: For skewed distributions (e.g., amounts)
+
+4. Feature Selection
+4.1 Relevant Features
+Select features that:
+- Correlate with fraud outcomes
+- Provide discriminative power
+- Are stable across time periods
+- Don't introduce data leakage
+
+4.2 Feature Redundancy
+Avoid redundant features:
+- Highly correlated features add little value
+- PCA helps reduce dimensionality
+- Feature selection improves model efficiency
+- Reduces overfitting risk
+
+5. Temporal Features
+5.1 Time-Based Features
+Extract temporal patterns:
+- Hour of day (0-23)
+- Day of week (0-6)
+- Day of month (1-31)
+- Month (1-12)
+- Is weekend? (binary)
+- Is holiday? (binary)
+
+5.2 Time Pattern Analysis
+Identify unusual timing:
+- Transactions outside normal hours
+- Rapid succession of transactions
+- Unusual day patterns
+- Seasonal variations
+
+6. Amount-Based Features
+6.1 Amount Statistics
+Compute amount-related features:
+- Absolute amount
+- Log of amount (for normalization)
+- Amount percentile (relative to customer history)
+- Amount deviation from average
+- Amount ratio to previous transaction
+
+6.2 Amount Patterns
+Detect amount anomalies:
+- Round numbers ($100, $500, $1000)
+- Just below thresholds (structuring)
+- Sudden spikes from baseline
+- Unusual for merchant category
+
+7. Velocity Features
+7.1 Transaction Velocity
+Measure transaction frequency:
+- Transactions per hour
+- Transactions per day
+- Transactions per week
+- Time since last transaction
+- Average time between transactions
+
+7.2 Velocity Anomalies
+Detect velocity-based fraud:
+- Rapid-fire transactions (card testing)
+- Unusual frequency spikes
+- Velocity inconsistent with customer history
+- Geographic velocity (multiple locations quickly)
+
+8. Behavioral Features
+8.1 Customer Behavior
+Derive from customer history:
+- Average transaction amount
+- Preferred merchant categories
+- Typical transaction times
+- Geographic spending patterns
+- Transaction frequency patterns
+
+8.2 Behavioral Deviations
+Measure deviations from normal:
+- Amount deviation from average
+- Time deviation from normal hours
+- Merchant category changes
+- Geographic location changes
+- Frequency changes
+
+9. Feature Engineering Best Practices
+9.1 Domain Knowledge
+- Understand fraud patterns
+- Create features that capture fraud indicators
+- Consider business context
+- Validate feature relevance
+
+9.2 Feature Validation
+- Check for data leakage (future information)
+- Validate feature stability over time
+- Test feature importance
+- Monitor feature distributions
+
+10. Feature Interpretation
+10.1 Understanding V-Features
+While V1-V28 are anonymized:
+- They capture transaction characteristics
+- High absolute values often indicate anomalies
+- Feature interactions matter
+- SHAP values reveal their importance
+
+10.2 Feature Contribution
+Use SHAP values to understand:
+- Which features drive predictions
+- How features interact
+- Feature importance rankings
+- Direction of feature influence (positive/negative)
+
+11. Feature Engineering for Real-Time Detection
+11.1 Computationally Efficient Features
+For real-time processing:
+- Pre-compute static features
+- Cache customer history statistics
+- Use efficient feature calculations
+- Minimize database queries
+
+11.2 Feature Update Frequency
+- Real-time features: Amount, time, merchant
+- Near real-time: Velocity, recent patterns
+- Batch updates: Historical averages, trends
+- Periodic: Customer profile updates
+
+12. Continuous Feature Improvement
+12.1 Feature Monitoring
+Monitor feature performance:
+- Feature distributions over time
+- Feature importance changes
+- New fraud patterns requiring new features
+- Feature stability and reliability
+
+12.2 Feature Iteration
+Continuously improve features:
+- Test new feature ideas
+- Remove ineffective features
+- Refine existing features
+- Adapt to evolving fraud patterns

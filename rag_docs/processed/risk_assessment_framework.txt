@@ -1,0 +1,186 @@
+RISK ASSESSMENT FRAMEWORK FOR TRANSACTION MONITORING
+
+1. Risk Scoring Methodology
+Every transaction receives a risk score based on multiple factors. The risk score determines the level of review and action required.
+
+1.1 Risk Score Components
+Risk scores combine multiple factors:
+- Transaction amount (higher = higher risk)
+- Fraud probability from ML model (0.0 to 1.0)
+- Pattern anomalies (velocity, geographic, behavioral)
+- Customer risk profile (historical fraud, account age)
+- Merchant risk factors (category, reputation)
+
+1.2 Risk Score Calculation
+Risk Score = Base Model Probability × Amount Factor × Pattern Factor × Customer Factor
+
+Where:
+- Base Model Probability: ML model's fraud probability (0.0-1.0)
+- Amount Factor: Logarithmic scaling of transaction amount
+- Pattern Factor: Number and severity of pattern anomalies
+- Customer Factor: Historical risk indicators
+
+2. Risk Bucket Classification
+Transactions are classified into risk buckets for appropriate handling:
+
+2.1 LOW RISK
+Criteria:
+- Fraud probability < 0.3
+- Transaction amount < $100
+- No pattern anomalies
+- Consistent with customer history
+- Trusted merchant category
+
+2.2 MEDIUM RISK
+Criteria:
+- Fraud probability 0.3 - 0.7
+- Transaction amount $100 - $1000
+- 1-2 minor pattern anomalies
+- Some deviation from normal patterns
+- Moderate-risk merchant category
+
+Action: Automated verification (e.g., 3DS), optional human review
+
+2.3 HIGH RISK
+Criteria:
+- Fraud probability > 0.7
+- Transaction amount > $1000
+- Multiple pattern anomalies
+- Significant deviation from normal
+- High-risk merchant or location
+
+Action: Mandatory human review, possible transaction hold
+
+3. Transaction Amount Risk Assessment
+3.1 Amount Thresholds
+- Low: < $100 (minimal risk)
+- Medium: $100 - $1000 (moderate risk)
+- High: $1000 - $5000 (elevated risk)
+- Very High: > $5000 (maximum scrutiny)
+
+3.2 Amount-Based Risk Factors
+- Absolute amount (higher = higher risk)
+- Relative to customer average (deviation = risk)
+- Round numbers (potential structuring)
+- Just below thresholds (avoidance behavior)
+
+4. Time-Based Risk Assessment
+4.1 Time Pattern Risk
+- Normal business hours: Lower risk
+- Off-hours (2-5 AM): Higher risk
+- Holidays/weekends: Medium risk
+- Rapid succession: High risk
+
+4.2 Time Zone Analysis
+- Transactions in customer's timezone: Lower risk
+- Geographic time inconsistencies: Higher risk
+- Multiple time zones quickly: Very high risk
+
+5. Behavioral Risk Assessment
+5.1 Customer Behavior Patterns
+- Consistent with history: Low risk
+- Minor deviations: Medium risk
+- Major deviations: High risk
+- Completely new patterns: Very high risk
+
+5.2 Spending Pattern Analysis
+- Normal frequency: Low risk
+- Increased frequency: Medium risk
+- Rapid-fire transactions: High risk
+- Unusual merchant mix: Medium-High risk
+
+6. Feature-Based Risk Assessment
+6.1 V-Feature Analysis
+Anonymized features (V1-V28) provide pattern indicators:
+- Extreme values in key features (V4, V11, V14, V17): Higher risk
+- Unusual feature combinations: Higher risk
+- Feature interactions deviating from norm: Higher risk
+
+6.2 Feature Importance
+Models identify which features contribute to risk:
+- High absolute SHAP values indicate strong risk factors
+- Positive SHAP values push toward fraud
+- Negative SHAP values push toward legitimate
+- Feature interactions reveal complex patterns
+
+7. Geographic Risk Assessment
+7.1 Location Risk Factors
+- Customer's usual location: Low risk
+- Same country, different city: Medium risk
+- Different country: High risk
+- Multiple countries quickly: Very high risk
+
+7.2 IP and Device Risk
+- Known device/IP: Lower risk
+- New device/IP: Medium risk
+- VPN/Proxy detected: Higher risk
+- Device fingerprint mismatch: High risk
+
+8. Merchant Risk Assessment
+8.1 Merchant Category Risk
+- Low-risk categories (groceries, utilities): Low risk
+- Medium-risk categories (retail, services): Medium risk
+- High-risk categories (gambling, adult): High risk
+- New/unknown merchants: Medium risk
+
+8.2 Merchant Reputation
+- Established, reputable merchants: Low risk
+- New merchants: Medium risk
+- Merchants with fraud history: High risk
+- Blacklisted merchants: Very high risk
+
+9. Customer Risk Profile
+9.1 Account Characteristics
+- Established account (>1 year): Lower risk
+- New account (<30 days): Higher risk
+- Account with fraud history: Higher risk
+- VIP/high-value customer: Lower risk (but higher scrutiny on large transactions)
+
+9.2 Historical Patterns
+- Consistent transaction history: Lower risk
+- Previous fraud cases: Higher risk
+- Frequent disputes: Higher risk
+- Good payment history: Lower risk
+
+10. Risk Aggregation and Decision Making
+10.1 Multi-Factor Risk Assessment
+Combine all risk factors:
+- No single factor determines risk alone
+- Multiple medium-risk factors = high overall risk
+- One high-risk factor may trigger review
+- Context matters (customer history, transaction type)
+
+10.2 Risk Decision Matrix
+| Risk Score | Amount | Action |
+|------------|--------|--------|
+| < 0.3 | Any | Auto-approve |
+| 0.3-0.5 | < $500 | Auto-approve with monitoring |
+| 0.3-0.5 | > $500 | Verify (3DS) |
+| 0.5-0.7 | Any | Human review recommended |
+| > 0.7 | Any | Mandatory human review |
+
+11. Dynamic Risk Adjustment
+11.1 Real-Time Updates
+- Risk scores update as new information arrives
+- Pattern detection in real-time
+- Adaptive thresholds based on fraud trends
+- Continuous model retraining
+
+11.2 Feedback Loop
+- Review outcomes inform risk models
+- False positives refine thresholds
+- New fraud patterns update risk factors
+- Continuous improvement cycle
+
+12. Risk Communication
+12.1 Explainability Requirements
+- Clear risk score explanation
+- Top contributing factors
+- Comparison to normal patterns
+- Actionable insights for reviewers
+
+12.2 Reviewer Guidance
+- Risk score and probability
+- Key risk factors highlighted
+- Similar historical cases
+- Recommended investigation steps

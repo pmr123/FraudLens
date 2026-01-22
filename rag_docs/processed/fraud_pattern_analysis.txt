@@ -1,0 +1,129 @@
+1. Common Fraud Patterns
+Understanding common fraud patterns is essential for effective detection and prevention.
+
+1.1 Card Testing Attacks
+Fraudsters test stolen card numbers with small transactions before making large purchases:
+- Multiple small transactions (often $1-5) in rapid succession
+- Transactions across different merchants
+- Testing different card numbers sequentially
+- Pattern: Low amounts, high frequency, diverse merchants
+
+1.2 Account Takeover
+Unauthorized access to legitimate customer accounts:
+- Sudden change in spending behavior
+- Transactions in new geographic locations
+- Changes to account settings followed by transactions
+- Pattern: Behavioral deviation from historical norms
+
+1.3 Friendly Fraud
+Legitimate customers disputing valid transactions:
+- High-value purchases followed by chargeback claims
+- Pattern of disputes after delivery
+- Transactions inconsistent with customer profile
+- Pattern: Post-transaction disputes, not pre-transaction anomalies
+
+1.4 Synthetic Identity Fraud
+Fraudsters create fake identities using real and fake information:
+- New accounts with perfect credit scores
+- Limited transaction history
+- Unusual combinations of personal information
+- Pattern: New account anomalies, identity verification failures
+
+2. Feature Pattern Indicators
+2.1 Amount-Based Patterns
+- Round numbers ($100, $500, $1000) may indicate testing or structuring
+- Amounts just below reporting thresholds suggest intentional avoidance
+- Sudden spikes in transaction amounts compared to historical average
+- Multiple transactions summing to round numbers
+
+2.2 Time-Based Patterns
+- Transactions at unusual hours (2-5 AM) for customer's timezone
+- Rapid succession of transactions (velocity attacks)
+- Transactions on holidays or non-business days
+- Geographic time zone inconsistencies
+
+2.3 Merchant Category Patterns
+- Transactions with high-risk merchant categories (gambling, adult content)
+- Unusual merchant combinations for customer profile
+- Transactions with merchants known for fraud
+- New merchant categories not in customer history
+
+2.4 Geographic Patterns
+- Transactions in multiple countries within short timeframes
+- Transactions far from customer's usual location
+- Shipping address mismatches with billing address
+- IP geolocation inconsistencies
+
+3. Anomaly Detection Techniques
+3.1 Statistical Anomalies
+- Z-score analysis for amount deviations
+- Percentile-based thresholds (e.g., 95th percentile)
+- Moving average comparisons
+- Standard deviation from baseline
+
+3.2 Behavioral Anomalies
+- Deviation from customer's normal spending patterns
+- Unusual transaction frequency
+- Changes in preferred merchant categories
+- Time-of-day pattern shifts
+
+3.3 Feature Interaction Anomalies
+- Unusual combinations of V-features (V1-V28)
+- High positive V4 with negative V11 (example pattern)
+- Feature correlations that deviate from normal
+- PCA component anomalies
+
+4. Machine Learning Pattern Recognition
+4.1 Feature Importance
+Models identify which features contribute most to fraud:
+- High-value features (V4, V11, V14, V17, etc.) often indicate fraud
+- Time and Amount features provide interpretable context
+- Feature interactions reveal complex patterns
+
+4.2 Pattern Clustering
+Similar fraud cases cluster together:
+- Transaction similarity based on feature vectors
+- Historical fraud case matching
+- Pattern-based risk scoring
+- Case-based reasoning for reviewers
+
+5. Red Flags and Warning Signs
+5.1 High-Risk Indicators
+- Multiple transactions in short timeframe
+- High-value transactions from new locations
+- Transactions with high-risk merchants
+- Unusual feature combinations (high V4, negative V11)
+
+5.2 Medium-Risk Indicators
+- Single high-value transaction
+- Transaction outside normal hours
+- New merchant category
+- Slight deviation from normal patterns
+
+5.3 Low-Risk Indicators
+- Normal transaction patterns
+- Familiar merchant categories
+- Expected transaction amounts
+- Consistent with customer history
+
+6. Investigation Priorities
+Prioritize investigations based on:
+- Risk score and fraud probability
+- Transaction amount (higher = higher priority)
+- Pattern severity (multiple red flags)
+- Customer value and history
+- Similarity to known fraud cases
+
+7. Pattern Evolution
+Fraud patterns evolve over time:
+- New attack vectors emerge
+- Fraudsters adapt to detection systems
+- Seasonal patterns (holiday fraud spikes)
+- Industry-specific patterns
+
+8. Best Practices
+- Monitor pattern trends continuously
+- Update detection rules based on new patterns
+- Share pattern intelligence across teams
+- Document pattern characteristics for training
+- Review false positives to refine patterns
